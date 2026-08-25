@@ -5,9 +5,9 @@ import PyPDF2 as pdf
 from dotenv import load_dotenv
 import json
 
-load_dotenv() ## load all our environment variables
-
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
+def configure_genai():
+    load_dotenv() ## load all our environment variables
+    genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
 # Gemini Pro Response
 def get_gemini_repsonse(input):
@@ -39,15 +39,22 @@ I want the response in one single string having the structure
 """
 
 ## Creating the Streamlit App
-st.title("Smart ATS")
-st.text("Improve Your Resume ATS")
-jd=st.text_area("Paste the Job Description")
-uploaded_file=st.file_uploader("Upload Your Resume",type="pdf",help="Please uplaod the pdf")
+def main():
+    configure_genai()
 
-submit = st.button("Submit")
+    st.title("Smart ATS")
+    st.text("Improve Your Resume ATS")
+    jd=st.text_area("Paste the Job Description")
+    uploaded_file=st.file_uploader("Upload Your Resume",type="pdf",help="Please uplaod the pdf")
 
-if submit:
-    if uploaded_file is not None:
-        text=input_pdf_text(uploaded_file)
-        response=get_gemini_repsonse(input_prompt)
-        st.subheader(response)
+    submit = st.button("Submit")
+
+    if submit:
+        if uploaded_file is not None:
+            text=input_pdf_text(uploaded_file)
+            response=get_gemini_repsonse(input_prompt)
+            st.subheader(response)
+
+
+if __name__ == "__main__":
+    main()
